@@ -1,7 +1,7 @@
 ---
 # defaults file for rhel8_stig
 var_aide_scan_notification_email: root@localhost
-var_system_crypto_policy: FIPS:STIG
+var_system_crypto_policy: FIPS
 inactivity_timeout_value: '600'
 var_screensaver_lock_delay: '5'
 var_sudo_timestamp_timeout: '0'
@@ -48,7 +48,7 @@ var_password_hashing_algorithm_pam: sha512
 var_password_hashing_min_rounds_login_defs: '100000'
 var_logind_session_timeout: '600'
 var_account_disable_post_pw_expiration: '35'
-var_accounts_maximum_age_login_defs: '60'
+var_accounts_maximum_age_login_defs: '180'
 var_accounts_minimum_age_login_defs: '1'
 var_accounts_password_minlen_login_defs: '15'
 var_accounts_fail_delay: '4'
@@ -124,9 +124,11 @@ DISA_STIG_RHEL_08_010260: true
 DISA_STIG_RHEL_08_010270: true
 DISA_STIG_RHEL_08_010275: true
 DISA_STIG_RHEL_08_010280: true
+DISA_STIG_RHEL_08_010287: true
 DISA_STIG_RHEL_08_010290: true
 DISA_STIG_RHEL_08_010291: true
 DISA_STIG_RHEL_08_010292: true
+DISA_STIG_RHEL_08_010293: true
 DISA_STIG_RHEL_08_010296: true
 DISA_STIG_RHEL_08_010297: true
 DISA_STIG_RHEL_08_010300: true
@@ -165,7 +167,6 @@ DISA_STIG_RHEL_08_010440: true
 DISA_STIG_RHEL_08_010450: true
 DISA_STIG_RHEL_08_010460: true
 DISA_STIG_RHEL_08_010470: true
-DISA_STIG_RHEL_08_010471: true
 DISA_STIG_RHEL_08_010472: true
 DISA_STIG_RHEL_08_010480: true
 DISA_STIG_RHEL_08_010490: true
@@ -268,6 +269,7 @@ DISA_STIG_RHEL_08_030061: true
 DISA_STIG_RHEL_08_030062: true
 DISA_STIG_RHEL_08_030063: true
 DISA_STIG_RHEL_08_030070: true
+DISA_STIG_RHEL_08_030080: true
 DISA_STIG_RHEL_08_030100: true
 DISA_STIG_RHEL_08_030110: true
 DISA_STIG_RHEL_08_030120: true
@@ -314,6 +316,7 @@ DISA_STIG_RHEL_08_030480: true
 DISA_STIG_RHEL_08_030490: true
 DISA_STIG_RHEL_08_030550: true
 DISA_STIG_RHEL_08_030560: true
+DISA_STIG_RHEL_08_030565: true
 DISA_STIG_RHEL_08_030570: true
 DISA_STIG_RHEL_08_030580: true
 DISA_STIG_RHEL_08_030590: true
@@ -523,6 +526,7 @@ audit_rules_privileged_commands_sudo: true
 audit_rules_privileged_commands_umount: true
 audit_rules_privileged_commands_unix_chkpwd: true
 audit_rules_privileged_commands_unix_update: true
+audit_rules_privileged_commands_useradd: true
 audit_rules_privileged_commands_userhelper: true
 audit_rules_privileged_commands_usermod: true
 audit_rules_sudoers: true
@@ -559,6 +563,8 @@ clean_components_post_updating: true
 configure_bind_crypto_policy: true
 configure_crypto_policy: true
 configure_libreswan_crypto_policy: true
+configure_openssl_crypto_policy: true
+configure_ssh_crypto_policy: true
 configure_strategy: true
 configure_usbguard_auditbackend: true
 coredump_disable_backtraces: true
@@ -605,6 +611,7 @@ file_owner_var_log: true
 file_owner_var_log_messages: true
 file_ownership_binary_dirs: true
 file_ownership_library_dirs: true
+file_ownership_var_log_audit_stig: true
 file_permission_user_init_files_root: true
 file_permissions_audit_configuration_stig: true
 file_permissions_binary_dirs: true
@@ -615,7 +622,6 @@ file_permissions_sshd_pub_key: true
 file_permissions_var_log: true
 file_permissions_var_log_audit: true
 file_permissions_var_log_messages: true
-fips_custom_stig_sub_policy: true
 gnome_gdm_disable_automatic_login: true
 grub2_audit_argument: true
 grub2_audit_backlog_limit_argument: true
@@ -726,7 +732,6 @@ service_debug_shell_disabled: true
 service_fapolicyd_enabled: true
 service_firewalld_enabled: true
 service_kdump_disabled: true
-service_rngd_enabled: true
 service_rsyslog_enabled: true
 service_sshd_enabled: true
 service_systemd_coredump_disabled: true
